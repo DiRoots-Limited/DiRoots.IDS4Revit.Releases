@@ -1,7 +1,7 @@
 <!-- SHORT_DESCRIPTION_START -->
 Simplifica o trabalho com ficheiros IDS, permitindo validar modelos face ao IDS e agilizar a exportação IFC baseada em IDS.
 <!-- SHORT_DESCRIPTION_END -->
-O IDS4Revit é um plug-in para o Autodesk Revit que simplifica o trabalho com ficheiros IDS. Facilita o cumprimento da Especificação de Entrega de Informação (IDS) por parte dos utilizadores do Revit.
+O IDS4Revit é um complemento para o Autodesk Revit que simplifica o trabalho com ficheiros IDS. Facilita o cumprimento da Especificação de Entrega de Informação (IDS) por parte dos utilizadores do Revit.
 
 ### Funcionalidades principais
 - Ler ficheiros IDS.
@@ -13,7 +13,7 @@ O IDS4Revit é um plug-in para o Autodesk Revit que simplifica o trabalho com fi
 - Guardar e partilhar configurações de perfis.
 
 ### Versões do Revit suportadas
-2022, 2023, 2024, 2025 e 2026.
+2022, 2023, 2024, 2025, 2026 e 2027.
 
 ### Ligações úteis
 [Tutoriais](https://diroots.com/tutorials/?utm_source=DiRootsAppManager&utm_medium=App-Description&utm_campaign=IDS4Revit)
