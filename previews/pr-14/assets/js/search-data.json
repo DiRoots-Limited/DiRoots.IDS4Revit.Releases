@@ -1,0 +1,176 @@
+{"0": {
+    "doc": "IDS4Revit",
+    "title": "IDS4Revit",
+    "content": "Use IDS4Revit to map, check, and export Revit model data against the requirements in an IDS file. Open the main window from the IDS4Revit tab. It contains two main tabs: . | Pre-validation tab: Allows users to pre-validate IDS compliance against the Revit model, find elements based on the IDS file, and export to IFC based on the IDS4Revit configuration. | Map Properties tab: Helps users map the data origin to the required IDS data. | . ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/IDS4Revit.html",
+    "relUrl": "/docs/Pages/IDS4Revit/IDS4Revit.html"
+  },"1": {
+    "doc": "IDS4Revit",
+    "title": "General workflow",
+    "content": ". | Users select the IDS file and IFC Setup. | Users review the mapped categories. | Users map and create parameters in Map Properties. | Users run Pre-validation. | Users export to IFC. | . ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/IDS4Revit.html#general-workflow",
+    "relUrl": "/docs/Pages/IDS4Revit/IDS4Revit.html#general-workflow"
+  },"2": {
+    "doc": "IDS4Revit",
+    "title": "Table of contents",
+    "content": ". | General workflow | Run Pre-validation . | Supported IDS facets | Selecting the IDS file | Review Mapped Categories | Mapping the properties | Creating Revit Parameters from IDS Properties | Running Pre-validation | Inspecting pre-validation results . | Inspect elements in Revit | . | . | Export to IFC . | Exporting to IFC (IDS-based IFC exporter) . | IFC export setup behavior | Export process | . | . | Working with IDS tables . | Human-readable specifications . | Specification Details panel | Applicability Details and Requirement Details columns | . | Table filters . | Pre-validation tab | Map Properties tab | . | Expand and collapse requirements | Column preferences | . | Sample Cases | . ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/IDS4Revit.html#table-of-contents",
+    "relUrl": "/docs/Pages/IDS4Revit/IDS4Revit.html#table-of-contents"
+  },"3": {
+    "doc": "IDS4Revit",
+    "title": "Run Pre-validation",
+    "content": "Supported IDS facets . The tool evaluates the following IDS facets during pre-validation, and uses the same facets when exporting to IFC: . | Entity | Property | Attribute | Material | Classification | . PartOf is not supported. A specification or requirement that uses it shows Not supported in the Status column after pre-validation. Selecting the IDS file . In the main window, users can select the IDS file. The tool supports IDS versions 1.0 and above. If the selected file does not conform to the correct IDS schema definition, the tool shows an error message and does not load the IDS file. The image may show an earlier version of IDS4Revit. Review Mapped Categories . After loading the IDS file, the tool displays on the Pre-validation tab the IFC entities required for each IDS specification. The Mapped Categories column shows the associated objects based on the selected IFC Export setup mapping settings. Users who need to change mapped categories can update category mapping in Revit’s IFC export setup settings. The tool uses these mapped Revit objects, together with entity mapping and the supported facet filters, as the scope of elements for each specification, either from the entire model or the active view based on user input. The image may show an earlier version of IDS4Revit. Mapping the properties . On the Map Properties tab, users can map user-defined properties and predefined IfcProperties from the IDS file to Revit parameters. | Mapping Custom Properties: Users can associate Revit parameters with the selected IDS properties, allowing seamless data mapping. | Mapping Predefined IFC Properties: The tool displays predefined IfcProperties from the IFC schema with the ‘Pset_’ suffix. By default, the tool maps these IfcProperties to a property and shows them in the UI as ‘&lt; Default&gt; - PropName’. Users can modify them manually. | . The image may show an earlier version of IDS4Revit. Users can click Refresh Parameters to reload the parameter list when they want to get the latest parameters from the project. Import Mapping is available from Revit 2027 onward and lets users import Revit property mapping into IDS4Revit. Creating Revit Parameters from IDS Properties . The tool allows users to create Revit parameters from property definitions in the IDS file. With just a few clicks, users can generate the necessary parameters without configuring them manually. Users can customize the scope of the created parameters by selecting additional categories, modifying parameter names, or assigning them to specific Revit parameter groups. After creation, the tool maps the parameters automatically and makes them available for export. The image may show an earlier version of IDS4Revit. Running Pre-validation . After properties are mapped, the tool displays restrictions on the Pre-validation tab based on the IDS specifications. Users can check IDS compliance against the Revit model with Run Pre-validation. The image may show an earlier version of IDS4Revit. If the property restriction does not comply with the scope of elements, the tool displays a red background on the restriction status column. Inspecting pre-validation results . After pre-validation, users can review each specification and requirement in the Status and Result columns. Status summarizes compliance for the row: . | Pass: the specification or requirement is satisfied for the current scope. | Fail: at least one check in scope did not meet the IDS restriction. | Not mapped: required data is not mapped to a Revit parameter (or mapping is incomplete). | Not supported: the row uses the PartOf facet, which the tool does not evaluate. | . Result shows the element scope for that row and how many elements passed or failed, for example 23 passed - 141 failed. Inspect elements in Revit . Users can inspect elements in scope for a specification or requirement in two ways: . | Result column: From the Result column, users can click 23 passed or 141 failed to select in Revit all elements in that group (every passing or every failing element for that row). | Context menu: Users can right-click the specification or requirement row and choose: . | Select Passing Elements: Users can select all passing elements for that row. | Select Failing Elements: Users can select all failing elements for that row. | Isolate Elements: Users can isolate all elements related to that row in the active view. | Create Section Box: Users can create a section box around those elements. | . | . The image may show an earlier version of IDS4Revit. If an IDS requirement defines a required number of elements for the exported IFC file and the scope does not meet it, the tool highlights the cell (for example with a red background) and shows a message when export criteria are not met. ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/IDS4Revit.html#run-pre-validation",
+    "relUrl": "/docs/Pages/IDS4Revit/IDS4Revit.html#run-pre-validation"
+  },"4": {
+    "doc": "IDS4Revit",
+    "title": "Export to IFC",
+    "content": "Exporting to IFC (IDS-based IFC exporter) . buildingSMART defines Information Delivery Specification (IDS) as a standard for stating BIM information requirements in a way that software can read and check. IDS is not limited to IFC in principle, but its applicability and requirements are structured for the IFC schema, which is why openBIM checking and delivery usually target IFC models. The tool helps users export from Revit to IFC according to the loaded IDS file, using the facets listed in Supported IDS facets. The exporter uses Revit’s standard IFC exporter. IDS4Revit does not guarantee full compliance with every IDS requirement. IFC export setup behavior . The tool allows users to select the IFC export setup based on their requirements. Users can use an existing IFC export setup as a base; the tool applies any additional configurations on top of that setup. Export process . After setting up configurations and additional parameters, users can export either the active view or the entire model based on their selection. The tool uses Revit’s standard IFC exporter for the export process. The image may show an earlier version of IDS4Revit. ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/IDS4Revit.html#export-to-ifc",
+    "relUrl": "/docs/Pages/IDS4Revit/IDS4Revit.html#export-to-ifc"
+  },"5": {
+    "doc": "IDS4Revit",
+    "title": "Working with IDS tables",
+    "content": "Human-readable specifications . IDS content is easier to read in the Pre-validation table without opening the IDS file. Users can view human-readable text in the Specification Details panel or in optional table columns. Specification Details panel . Users can open the panel on the right side of the window to see a plain-language description of the selected specification. | Context menu: Users can right-click a specification row on the Pre-validation tab and choose Open Spec. Details. | Row actions (after pre-validation): Users can hover a specification row and click the three dots button to open the same panel. | . Applicability Details and Requirement Details columns . The tool can show human-readable text for applicability and requirements in these columns (per row). They are not shown by default. Users can add them with Column Preferences (see Column preferences below). The image may show an earlier version of IDS4Revit. Table filters . The tool provides filter controls above each table to reduce how many rows are shown. Available filters depend on the tab. Pre-validation tab . | Status: Users can filter rows by the Status column (for example, Pass, Fail, Not mapped, or Not supported). This is useful after pre-validation to focus on issues. | Requirement: Users can filter by requirement facet type. | Search description: Users can search the text shown in the table columns (including any columns added with Column Preferences). | . Map Properties tab . | Mapping status: Users can show only rows that need attention, such as not mapped parameters or default mappings. | Search description: Users can search the text shown in the displayed table columns. | . The image may show an earlier version of IDS4Revit. Expand and collapse requirements . In the Pre-validation table, users can show or hide individual requirements for each specification row to focus on specification-level information or drill into details as needed. Chevron in the ID column: Users can click the chevron next to a specification’s ID to expand or collapse that specification only, toggling visibility of its requirement rows without affecting other specifications. Context menu (single or multiple specifications): Users can right-click one or more specification rows and use Expand requirements or Collapse requirements to show or hide requirements for every selected specification at once. This is useful when users want to tidy a large IDS file or open several specifications for comparison. The image may show an earlier version of IDS4Revit. Column preferences . Users can open Column Preferences on the tab toolbar to add columns from the IDS file. Besides guidance or comments, users can enable Applicability Details and Requirement Details for human-readable text in the table (see Human-readable specifications). The image may show an earlier version of IDS4Revit. ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/IDS4Revit.html#working-with-ids-tables",
+    "relUrl": "/docs/Pages/IDS4Revit/IDS4Revit.html#working-with-ids-tables"
+  },"6": {
+    "doc": "IDS4Revit",
+    "title": "Sample Cases",
+    "content": "DiRoots provides sample IDS files that support IFC versions IFC 2x3, IFC 4, and IFC 4x3 ADD2. If no IDS file is loaded, users can select a sample file from the interface. These samples can be used for reference to better understand how the tool works. The image may show an earlier version of IDS4Revit. Users can find more IDS4Revit tutorials on the DiRoots YouTube channel, including videos that answer common questions and explain how to use the tool. Subscribe to stay up to date with news and tips. DiRoots Channel . ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/IDS4Revit.html#sample-cases",
+    "relUrl": "/docs/Pages/IDS4Revit/IDS4Revit.html#sample-cases"
+  },"7": {
+    "doc": "Profiles",
+    "title": "Profiles",
+    "content": " ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/Profiles.html",
+    "relUrl": "/docs/Pages/IDS4Revit/Profiles.html"
+  },"8": {
+    "doc": "Profiles",
+    "title": "Table of contents",
+    "content": ". | What’s saved in the profile | Creating Profiles | Use the profile as default | Importing Profiles | Deleting Profiles | . ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/Profiles.html#table-of-contents",
+    "relUrl": "/docs/Pages/IDS4Revit/Profiles.html#table-of-contents"
+  },"9": {
+    "doc": "Profiles",
+    "title": "What’s saved in the profile",
+    "content": "The following settings are saved in the profiles. | The IFC export setup selection and scope of elements to export. | The Mapped properties. | The input and output folder paths. | . ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/Profiles.html#whats-saved-in-the-profile",
+    "relUrl": "/docs/Pages/IDS4Revit/Profiles.html#whats-saved-in-the-profile"
+  },"10": {
+    "doc": "Profiles",
+    "title": "Creating Profiles",
+    "content": "IDS4Revit profiles make it easy to save your settings and reuse them later. It is also a handy way for BIM Managers to create standard rules (e.g., filename conventions) and share them across the organization. | In the window header, click on the save button next to the profiles list. | Name the profile (give it a meaningful name because this is the name that will show up in the profiles list) | Choose if you want to create a profile with the default IDS4Revit settings, with your current settings, or import settings from an existing profile. | Click on the “Save” button to create the profile. | . The image may show an earlier version of IDS4Revit. BIM managers can save profiles in a shared network location so users can import the same settings. See Importing Profiles. ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/Profiles.html#creating-profiles",
+    "relUrl": "/docs/Pages/IDS4Revit/Profiles.html#creating-profiles"
+  },"11": {
+    "doc": "Profiles",
+    "title": "Use the profile as default",
+    "content": "Once you have saved your profiles with the necessary practice settings, you can also add this profile as default to all teams. Follow the steps: . | Create a profile into IDS4Revit. | Open the following location path %localappdata%\\DiRoots\\IDS4Revit\\Profiles. | Copy the Profile file from the current location. | Replace it on all users’ machines. | . The profile will now be immediately visible to users. ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/Profiles.html#use-the-profile-as-default",
+    "relUrl": "/docs/Pages/IDS4Revit/Profiles.html#use-the-profile-as-default"
+  },"12": {
+    "doc": "Profiles",
+    "title": "Importing Profiles",
+    "content": "IDS4Revit profiles make it easy to import existing profiles to stay compliant with your company standards (e.g., profiles in a network location). | In the window header, click on the plus (+) button next to the profiles list. | Name the profile (give it a meaningful name because this is the name that will show up in the profiles list) | Choose ‘Import from file’ to import settings from an existing profile | Use the Windows File Explorer to find the profile (e.g., in a shared folder, network location, or local computer) | Click on the “Create” button to create the profile. | . The image may show an earlier version of IDS4Revit. ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/Profiles.html#importing-profiles",
+    "relUrl": "/docs/Pages/IDS4Revit/Profiles.html#importing-profiles"
+  },"13": {
+    "doc": "Profiles",
+    "title": "Deleting Profiles",
+    "content": ". | In the window header, select the profile you want to delete from the drop-down list | Click on the delete icon next to the profiles list. | Confirm. | . ",
+    "url": "/previews/pr-14/docs/Pages/IDS4Revit/Profiles.html#deleting-profiles",
+    "relUrl": "/docs/Pages/IDS4Revit/Profiles.html#deleting-profiles"
+  },"14": {
+    "doc": "Getting Started",
+    "title": "Getting Started",
+    "content": "Install IDS4Revit to check Revit model data against an IDS file, map properties, and export to IFC. ",
+    "url": "/previews/pr-14/docs/getting-started.html",
+    "relUrl": "/docs/getting-started.html"
+  },"15": {
+    "doc": "Getting Started",
+    "title": "Table of contents",
+    "content": ". | Download | Install . | Compatibility | Standard Installation | Silent Installation | . | Uninstall . | Using the installer user interface | Using the installer silently | From the Control Panel | . | Updates . | Updater Settings | . | . ",
+    "url": "/previews/pr-14/docs/getting-started.html#table-of-contents",
+    "relUrl": "/docs/getting-started.html#table-of-contents"
+  },"16": {
+    "doc": "Getting Started",
+    "title": "Download",
+    "content": "Download the latest version of IDS4Revit. ",
+    "url": "/previews/pr-14/docs/getting-started.html#download",
+    "relUrl": "/docs/getting-started.html#download"
+  },"17": {
+    "doc": "Getting Started",
+    "title": "Install",
+    "content": "Compatibility . | Windows 7, 8, 10, and 11. | Revit 2022, 2023, 2024, 2025, 2026, and 2027. | . Standard Installation . This method is intended for administrators installing IDS4Revit on one computer. | Run the IDS4Revit installer. | Select the Revit versions and click Install. | Wait for the installation to complete and click Finish. | Restart your computer before opening Revit. Restarting is required to complete the installation. | . Silent Installation . IT administrators can use these commands to deploy IDS4Revit to multiple computers. | Install for all compatible Revit versions: . &lt;installer-name&gt;.exe /i // /qn accept_eula=1 . | Disable automatic update checks: . &lt;installer-name&gt;.exe /i // /qn accept_eula=1 UPDATER=\"FALSE\" . | Exclude specific Revit versions. This example excludes Revit 2022, 2023, and 2024: . &lt;installer-name&gt;.exe /i // /qn accept_eula=1 revit2022=\"\" revit2023=\"\" revit2024=\"\" . | . ",
+    "url": "/previews/pr-14/docs/getting-started.html#install",
+    "relUrl": "/docs/getting-started.html#install"
+  },"18": {
+    "doc": "Getting Started",
+    "title": "Uninstall",
+    "content": "Using the installer user interface . | Run the IDS4Revit installer. | Select and click Remove. | Wait for the uninstallation to complete and click Finish. | . Using the installer silently . Uninstall IDS4Revit without user interaction: . &lt;installer-name&gt;.exe /x // /qn . From the Control Panel . | In the taskbar search box, type Control Panel and open it. | Select Programs &gt; Programs and Features. | Right-click the program you want to remove and select Uninstall or Uninstall/Change, then follow the prompts. | . ",
+    "url": "/previews/pr-14/docs/getting-started.html#uninstall",
+    "relUrl": "/docs/getting-started.html#uninstall"
+  },"19": {
+    "doc": "Getting Started",
+    "title": "Updates",
+    "content": "IDS4Revit includes an updater that checks for new versions when Revit closes. It lets you install the update or be reminded the next day. Updater Settings . You can change the update check frequency (two days by default) and the downloads folder. Automatic update checks can’t be disabled in the user interface. You can reduce how often they run by setting the check frequency to 365 days. IT administrators can change the update check frequency in the updater configuration file. | Go to %programdata%\\DiRoots.IDS4Revit\\Settings. | Open updater.ini. | Find CheckFrequency=2 and change the value, for example, to 365. | . We recommend keeping IDS4Revit up to date. Support is not provided for outdated versions. ",
+    "url": "/previews/pr-14/docs/getting-started.html#updates",
+    "relUrl": "/docs/getting-started.html#updates"
+  },"20": {
+    "doc": "About",
+    "title": "IDS4Revit | Autodesk Revit Plugin.",
+    "content": ". The IDS4Revit tool simplifies working with IDS files in Revit by helping users comply with their IDS-based specifications. Additionally, it helps users in the IFC export process, eliminating the need for complex, time-consuming, and error-prone manual configurations. It allows users to effortlessly pre-validate IDS compliance before exporting and configure the mapped necessary data, facilitating an efficient data compliance and export workflow without multiple export-and-fix cycles. This tool is essential for users who need to streamline their IDS-based work in Revit. ",
+    "url": "/previews/pr-14/#ids4revit--autodesk-revit-plugin",
+    "relUrl": "/#ids4revit--autodesk-revit-plugin"
+  },"21": {
+    "doc": "About",
+    "title": "Core Features",
+    "content": ". | IDS-based Entities Object Inspector: Enables users to inspect entities required by the IDS file within Revit. | Custom Property and Psets Property Mapping: Allows users to map custom properties directly within Revit. | IDS-based properties inspector in Revit. Allows users to check and inspect the specifications required by the IDS file within Revit. | IDS-based IFC Export: IFC exporter focused on complying with the IDS requirements. | . ",
+    "url": "/previews/pr-14/#core-features",
+    "relUrl": "/#core-features"
+  },"22": {
+    "doc": "About",
+    "title": "Abbreviations",
+    "content": "The following abbreviations are used in the documentation. These definitions are defined by buildingSmart International: . | IFC: Industry Foundation Classes | IDS: Information Delivery Specification | . ",
+    "url": "/previews/pr-14/#abbreviations",
+    "relUrl": "/#abbreviations"
+  },"23": {
+    "doc": "About",
+    "title": "About",
+    "content": " ",
+    "url": "/previews/pr-14/",
+    "relUrl": "/"
+  },"24": {
+    "doc": "Search",
+    "title": "Search",
+    "content": " ",
+    "url": "/previews/pr-14/docs/search.html",
+    "relUrl": "/docs/search.html"
+  },"25": {
+    "doc": "Search",
+    "title": "Table of contents",
+    "content": ". | TOC | . Just the Docs uses lunr.js to add a client-side search interface powered by a JSON index that Jekyll generates. All search results are shown in an auto-complete style interface (there is no search results page). By default, all generated HTML pages are indexed using the following data points: . | Page title | Page content | Page URL | . ",
+    "url": "/previews/pr-14/docs/search.html#table-of-contents",
+    "relUrl": "/docs/search.html#table-of-contents"
+  },"26": {
+    "doc": "Search",
+    "title": "Enable search in configuration",
+    "content": "In your site’s _config.yml, enable search: . # Enable or disable the site search # Supports true (default) or false search_enabled: true . Search granularity . Pages are split into sections that can be searched individually. The sections are defined by the headings on the page. Each section is displayed in a separate search result. # Split pages into sections that can be searched individually # Supports 1 - 6, default: 2 search.heading_level: 2 . Search previews . A search result can contain previews that show where the search words are found in the specific section. # Maximum amount of previews per search result # Default: 3 search.previews: 3 # Maximum amount of words to display before a matched word in the preview # Default: 5 search.preview_words_before: 5 # Maximum amount of words to display after a matched word in the preview # Default: 10 search.preview_words_after: 10 . Search tokenizer . The default is for hyphens to separate tokens in search terms: gem-based is equivalent to gem based, matching either word. To allow search for hyphenated words: . # Set the search token separator # Default: /[\\s\\-/]+/ # Example: enable support for hyphenated search words search.tokenizer_separator: /[\\s/]+/ . Display URL in search results . # Display the relative url in search results # Supports true (default) or false search.rel_url: false . Display search button . The search button displays in the bottom right corner of the screen and triggers the search input when clicked. # Enable or disable the search button that appears in the bottom right corner of every page # Supports true or false (default) search.button: true . ",
+    "url": "/previews/pr-14/docs/search.html#enable-search-in-configuration",
+    "relUrl": "/docs/search.html#enable-search-in-configuration"
+  },"27": {
+    "doc": "Search",
+    "title": "Hiding pages from search",
+    "content": "Sometimes you might have a page that you don’t want to be indexed for the search nor to show up in search results, e.g, a 404 page. To exclude a page from search, add the search_exclude: true parameter to the page’s YAML front matter: . Example . --- layout: default title: Page not found nav_exclude: true search_exclude: true --- . ",
+    "url": "/previews/pr-14/docs/search.html#hiding-pages-from-search",
+    "relUrl": "/docs/search.html#hiding-pages-from-search"
+  },"28": {
+    "doc": "Search",
+    "title": "Generate search index when used as a gem",
+    "content": "If you use Just the Docs as a remote theme, you do not need the following steps. If you use the theme as a gem, you must initialize the search by running this rake command that comes with just-the-docs: . $ bundle exec just-the-docs rake search:init . This command creates the assets/js/zzzz-search-data.json file that Jekyll uses to create your search index. Alternatively, you can create the file manually with this content. ",
+    "url": "/previews/pr-14/docs/search.html#generate-search-index-when-used-as-a-gem",
+    "relUrl": "/docs/search.html#generate-search-index-when-used-as-a-gem"
+  }
+}
